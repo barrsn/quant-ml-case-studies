@@ -1,0 +1,39 @@
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp*/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local market data, caches & secrets (never commit raw vendor bars or keys)
+.env
+.env.*
+!.env.example
+var/
+fdata/
+data/
+cache/
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.sqlite
+*.db
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.ckpt
+
+# Agent / IDE local files
+.claude/
+.agents/
+.codex/
+.vscode/
+.idea/
+MEMORY.md
+CLAUDE.md
+AGENTS.md

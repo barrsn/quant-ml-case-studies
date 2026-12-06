@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quant ML, Deep Learning &amp; RL Case Studies — Interactive Lab</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #111827;
+      --panel-hover: #172033;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 40px 24px 72px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 40px); margin: 0 0 12px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); max-width: 820px; font-size: 16px; margin: 0 0 28px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--panel);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-primary {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #f0f9ff;
+    }
+    .btn:hover { background: var(--panel-hover); border-color: var(--accent); }
+    h2 {
+      font-size: 20px;
+      margin: 36px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--panel-hover);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      color: var(--accent-green);
+      background: rgba(52, 211, 153, 0.12);
+    }
+    .tag-amber { color: var(--accent-amber); background: rgba(251, 191, 36, 0.12); }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: #f9fafb; }
+    .card p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .card-foot { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="eyebrow">Real-Market Quantitative Research</span>
+    <h1>Quant ML, Deep Learning &amp; RL — Interactive Lab</h1>
+    <p class="subtitle">
+      Browser-based interactive companions for the 9 real-market quantitative case studies in
+      <strong>quant-ml-case-studies</strong>, built on the causal research kernel
+      <strong>algosoa-core</strong>. All interactive views strictly preserve point-in-time causality and vendor data compliance.
+    </p>
+
+    <div class="nav-links">
+      <a class="btn btn-primary" href="demos/trade_inspector.html">Launch Multimodal Trade Studio &rarr;</a>
+      <a class="btn" href="demos/market_radar/regime_dashboard.html">Market Regime Dashboard &rarr;</a>
+      <a class="btn" href="demos/market_radar/sector_rrg.html">Sector Relative Rotation (RRG) &rarr;</a>
+      <a class="btn" href="https://github.com/barrsn/quant-ml-case-studies">View All 9 Notebooks on GitHub</a>
+      <a class="btn" href="https://github.com/barrsn/algosoa-core">algosoa-core Engine</a>
+    </div>
+
+    <h2>1. Multimodal Deep Learning Studio (Study 01)</h2>
+    <div class="grid">
+      <a class="card" href="demos/trade_inspector.html">
+        <div>
+          <span class="tag">Zero-CDN Standalone App &middot; Causal Replay</span>
+          <h3>Multimodal Trade Intelligence Studio</h3>
+          <p>
+            Inspect 179 out-of-sample intraday setups across SPY, QQQ, TSLA, META &amp; PLTR (indexed to Entry = 100.0).
+            Compare 5 model families (2D CNN, Gated Causal TCN, Tabular MLP, XGBoost CUDA, Multimodal Fusion), inspect
+            modality gate weights &amp; TCN temporal attention, and press <strong>Space</strong> to toggle no-lookahead Causal Replay.
+          </p>
+        </div>
+        <span class="card-foot">Open Interactive Studio &rarr;</span>
+      </a>
+    </div>
+
+    <h2>2. Top-Down Market &rarr; Sector &rarr; Industry Radar (Study 09)</h2>
+    <div class="grid">
+      <a class="card" href="demos/market_radar/regime_dashboard.html">
+        <div>
+          <span class="tag tag-amber">Macro &amp; Breadth</span>
+          <h3>Market Regime &amp; Participation Dashboard</h3>
+          <p>Broad market trend state, volatility regime, and cross-sectional participation breadth across completed sessions.</p>
+        </div>
+        <span class="card-foot">Open Interactive Chart &rarr;</span>
+      </a>
+      <a class="card" href="demos/market_radar/sector_rrg.html">
+        <div>
+          <span class="tag tag-amber">Relative Strength</span>
+          <h3>Sector Relative Rotation Graph (RRG)</h3>
+          <p>Trailing relative-strength ratio vs. momentum trajectory across US equity sectors against the benchmark.</p>
+        </div>
+        <span class="card-foot">Open Interactive Chart &rarr;</span>
+      </a>
+      <a class="card" href="demos/market_radar/sector_heatmap.html">
+        <div>
+          <span class="tag tag-amber">Cross-Section</span>
+          <h3>Multi-Horizon Sector Performance Heatmap</h3>
+          <p>Cross-sectional return, relative strength, and breadth scorecard across all GICS sector cohorts.</p>
+        </div>
+        <span class="card-foot">Open Interactive Chart &rarr;</span>
+      </a>
+      <a class="card" href="demos/market_radar/industry_heatmap.html">
+        <div>
+          <span class="tag tag-amber">Granular Leadership</span>
+          <h3>Industry Relative Strength &amp; Participation</h3>
+          <p>Industry-group leadership rankings, participation percentages, and sub-sector dispersion.</p>
+        </div>
+        <span class="card-foot">Open Interactive Chart &rarr;</span>
+      </a>
+      <a class="card" href="demos/market_radar/industry_acceleration.html">
+        <div>
+          <span class="tag tag-amber">Momentum Dynamics</span>
+          <h3>Industry Momentum Acceleration</h3>
+          <p>Short-horizon vs. medium-horizon relative-strength acceleration identifying emerging industry rotations.</p>
+        </div>
+        <span class="card-foot">Open Interactive Chart &rarr;</span>
+      </a>
+      <a class="card" href="demos/market_radar/timeline_sector.html">
+        <div>
+          <span class="tag tag-amber">State Persistence</span>
+          <h3>Sector State &amp; Leadership Timeline</h3>
+          <p>Historical state transitions and regime persistence durations across US equity sectors.</p>
+        </div>
+        <span class="card-foot">Open Interactive Chart &rarr;</span>
+      </a>
+      <a class="card" href="demos/market_radar/sector_breadth.html">
+        <div>
+          <span class="tag tag-amber">Internal Breadth</span>
+          <h3>Sector Breadth Breakdown</h3>
+          <p>Constituent trend participation and internal breadth structure within each sector.</p>
+        </div>
+        <span class="card-foot">Open Interactive Chart &rarr;</span>
+      </a>
+      <a class="card" href="demos/market_radar/variant_sharpe_heatmap.html">
+        <div>
+          <span class="tag tag-amber">Event Study</span>
+          <h3>Opportunity Detector (A&ndash;H) Sharpe Matrix</h3>
+          <p>Out-of-sample risk-adjusted performance across frozen opportunity detectors and holding horizons net of costs.</p>
+        </div>
+        <span class="card-foot">Open Interactive Chart &rarr;</span>
+      </a>
+    </div>
+
+    <footer>
+      Built on <a href="https://github.com/barrsn/algosoa-core">algosoa-core</a> &middot;
+      Licensed under Apache-2.0 &middot; Research &amp; educational decision-support artifacts only (not investment advice).
+    </footer>
+  </div>
+</body>
+</html>

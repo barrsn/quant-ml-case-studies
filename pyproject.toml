@@ -1,0 +1,36 @@
+[project]
+name = "quant-ml-case-studies"
+version = "0.1.0"
+description = "Empirical quantitative ML, Deep Learning, Reinforcement Learning, and Market/Sector Radar case studies built on algosoa-core."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "polars>=1.20",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+engine = [
+    "algosoa-core @ git+https://github.com/barrsn/algosoa-core.git",
+]
+ml = [
+    "lightgbm>=4.5",
+    "xgboost>=2.1",
+    "catboost>=1.2",
+    "hmmlearn>=0.3",
+    "optuna>=4.0",
+]
+dl = [
+    "torch>=2.4",
+    "neuralforecast>=1.7",
+]
+notebooks = [
+    "jupyterlab>=4.2",
+    "nbclient>=0.10",
+    "plotly>=5.24",
+]
