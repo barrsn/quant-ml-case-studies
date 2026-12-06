@@ -27,6 +27,3 @@ PYTHONPYCACHEPREFIX=var/pycache-quant PYTHONPATH=src:. \
   <venv_quant>/bin/python studies/portfolio_multimodal_setup/build_notebook.py --execute --mode gpu_full
 ```
 
-## Disclosures
-
-- Real intraday FDATA datasets (`SPY`, `QQQ`, `TSLA`, `META`, `PLTR`, `BTCUSD`) are **exposed exploratory history**; `BTCUSD` is held strictly as a zero-shot cross-asset test.
